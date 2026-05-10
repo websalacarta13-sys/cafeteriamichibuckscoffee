@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michibucks Coffee | El Primer Cat Café de Huancayo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-oscuro: #050a14;
+            --azul-profundo: #0d1b2a;
+            --azul-medio: #1b263b;
+            --verde-oscuro: #0d2818;
+            --verde-profundo: #143d28;
+            --verde-bosque: #1a4d2e;
+            --verde-pino: #2d5a3f;
+            --dorado: #8b7355;
+            --dorado-claro: #a8956b;
+            --blanco-hueso: #e0d5c7;
+            --gris-piedra: #6b7280;
+            --rosa-suave: #8b4557;
+            --cafe-dona: #6b4e3d;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--azul-oscuro);
+            color: var(--blanco-hueso);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Caída de elementos decorativos */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .rain-item {
+            position: absolute;
+            animation: fall linear infinite;
+            opacity: 0.5;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.3));
+        }
+
+        /* Corazones */
+        .heart {
+            color: var(--rosa-suave);
+            font-size: 16px;
+            animation: fall-heart linear infinite;
+        }
+
+        /* Donuts */
+        .donut {
+            width: 18px;
+            height: 18px;
+            border: 4px solid var(--cafe-dona);
+            border-radius: 50%;
+            position: relative;
+            background: transparent;
+        }
+
+        .donut::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            background: var(--azul-oscuro);
+            border-radius: 50%;
+        }
+
+        .donut::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 2px;
+            width: 4px;
+            height: 4px;
+            background: var(--rosa-suave);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        /* Tazas de café */
+        .coffee-cup {
+            width: 16px;
+            height: 14px;
+            border: 2px solid var(--verde-pino);
+            border-radius: 0 0 8px 8px;
+            position: relative;
+            background: rgba(45, 90, 63, 0.2);
+        }
+
+        .coffee-cup::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: -6px;
+            width: 6px;
+            height: 8px;
+            border: 2px solid var(--verde-pino);
+            border-radius: 0 6px 6px 0;
+            border-left: none;
+        }
+
+        .coffee-cup::after {
+            content: '~';
+            position: absolute;
+            top: -8px;
+            left: 3px;
+            color: var(--blanco-hueso);
+            font-size: 10px;
+            opacity: 0.6;
+            animation: steam 2s ease-in-out infinite;
+        }
+
+        /* Huellas de gato */
+        .paw {
+            width: 14px;
+            height: 14px;
+            position: relative;
+            opacity: 0.4;
+        }
+
+        .paw::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 7px;
+            background: var(--verde-pino);
+            border-radius: 50% 50% 40% 40%;
+        }
+
+        .paw::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 6px;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow: 
+                -4px 2px 0 -1px var(--verde-pino),
+                0px 0px 0 -1px var(--verde-pino),
+                4px 2px 0 -1px var(--verde-pino);
+        }
+
+        /* Estrellas */
+        .star {
+            color: var(--verde-pino);
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fall-heart {
+            0% {
+                transform: translateY(-100px) rotate(-10deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(50vh) rotate(10deg) scale(1.2);
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(-10deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes steam {
+            0%, 100% { opacity: 0.3; transform: translateY(0); }
+            50% { opacity: 0.7; transform: translateY(-3px); }
+        }
+
+        /* Mini anuncios flotantes */
+        .mini-ad {
+            position: fixed;
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--azul-profundo));
+            border: 1px solid var(--verde-pino);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            color: var(--blanco-hueso);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6), inset 0 0 20px rgba(45,90,63,0.2);
+            z-index: 1000;
+            animation: float-ad 8s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            max-width: 200px;
+            text-align: center;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+        }
+
+        .mini-ad:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(45,90,63,0.4);
+            border-color: var(--verde-bosque);
+        }
+
+        .mini-ad::before {
+            content: '◆';
+            color: var(--verde-pino);
+            margin-right: 6px;
+            font-size: 10px;
+        }
+
+        .mini-ad-1 { top: 15%; right: 20px; animation-delay: 0s; }
+        .mini-ad-2 { top: 40%; left: 20px; animation-delay: 2s; background: linear-gradient(135deg, var(--azul-medio), var(--verde-oscuro)); }
+        .mini-ad-3 { bottom: 25%; right: 30px; animation-delay: 4s; background: linear-gradient(135deg, var(--verde-profundo), var(--azul-profundo)); }
+        .mini-ad-4 { bottom: 15%; left: 25px; animation-delay: 6s; background: linear-gradient(135deg, var(--azul-medio), var(--verde-bosque)); }
+
+        @keyframes float-ad {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 10, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--verde-pino);
+            z-index: 100;
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 10px 0;
+            background: rgba(5, 10, 20, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--verde-pino);
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            transition: color 0.3s;
+        }
+
+        .logo:hover {
+            color: var(--verde-bosque);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Playfair Display', serif;
+            color: var(--blanco-hueso);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--verde-pino);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--verde-pino);
+            opacity: 1;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(5, 10, 20, 0.85), rgba(13, 40, 24, 0.95)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(5,10,20,0.6) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            color: var(--verde-pino);
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+        }
+
+        .hero .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--verde-bosque);
+            font-style: italic;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            opacity: 0.9;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: var(--blanco-hueso);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-profundo));
+            color: var(--blanco-hueso);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            border: 1px solid var(--verde-pino);
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            letter-spacing: 2px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(45,90,63,0.3);
+            background: linear-gradient(135deg, var(--verde-profundo), var(--verde-bosque));
+            border-color: var(--verde-bosque);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--verde-pino);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--verde-pino), transparent);
+            margin: 15px auto;
+        }
+
+        .section-subtitle {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--verde-bosque);
+            margin-bottom: 60px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Sobre Nosotros */
+        .about {
+            background: linear-gradient(180deg, var(--azul-oscuro) 0%, var(--azul-profundo) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(45,90,63,0.05) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--verde-pino);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--blanco-hueso);
+            margin-bottom: 20px;
+            text-align: justify;
+            opacity: 0.85;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            border: 2px solid var(--verde-pino);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+            filter: brightness(0.9);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(13,40,24,0.3), rgba(27,38,59,0.2));
+        }
+
+        /* Especialidades */
+        .specialties {
+            background: var(--azul-profundo);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .specialty-card {
+            background: linear-gradient(135deg, rgba(13,27,42,0.9), rgba(5,10,20,0.9));
+            border: 1px solid var(--verde-pino);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specialty-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(45,90,63,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .specialty-card:hover::before {
+            left: 100%;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(13,40,24,0.3);
+            border-color: var(--verde-bosque);
+        }
+
+        .specialty-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .specialty-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--verde-pino);
+            margin-bottom: 15px;
+        }
+
+        .specialty-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--blanco-hueso);
+            opacity: 0.8;
+        }
+
+        .price-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 20px;
+            background: var(--verde-oscuro);
+            color: var(--blanco-hueso);
+            border-radius: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            border: 1px solid var(--verde-pino);
+            opacity: 0.9;
+        }
+
+        /* Galeria */
+        .gallery {
+            background: linear-gradient(180deg, var(--azul-profundo), var(--azul-oscuro));
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--verde-pino);
+            cursor: pointer;
+            transition: all 0.3s;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            filter: brightness(0.85) contrast(1.1);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(13,40,24,0.4);
+            border-color: var(--verde-bosque);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1) contrast(1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(5,10,20,0.95));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay p {
+            font-family: 'Playfair Display', serif;
+            color: var(--verde-pino);
+            font-size: 1.1rem;
+        }
+
+        /* Opiniones */
+        .reviews {
+            background: var(--azul-oscuro);
+            position: relative;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, rgba(13,27,42,0.8), rgba(5,10,20,0.9));
+            border: 1px solid var(--verde-pino);
+            border-radius: 20px;
+            padding: 35px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--verde-pino);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .review-card:hover {
+            border-color: var(--verde-bosque);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--azul-medio));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--blanco-hueso);
+            border: 2px solid var(--verde-pino);
+        }
+
+        .review-meta h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--verde-pino);
+            font-size: 1.3rem;
+        }
+
+        .stars {
+            color: var(--verde-pino);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        .review-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--blanco-hueso);
+            font-style: italic;
+            opacity: 0.85;
+        }
+
+        /* Ubicacion */
+        .location {
+            background: linear-gradient(180deg, var(--azul-oscuro), var(--verde-oscuro));
+            padding-bottom: 50px;
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .location-info {
+            background: rgba(5, 10, 20, 0.9);
+            border: 2px solid var(--verde-pino);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--verde-pino);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .location-detail .icon {
+            color: var(--verde-pino);
+            font-size: 1.5rem;
+            min-width: 30px;
+            opacity: 0.8;
+        }
+
+        .location-detail strong {
+            color: var(--verde-bosque);
+            display: block;
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--verde-pino);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: none;
+            filter: hue-rotate(140deg) saturate(0.3) brightness(0.7) contrast(1.2);
+        }
+
+        /* Horarios */
+        .hours-badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--azul-medio));
+            border: 1px solid var(--verde-pino);
+            border-radius: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--blanco-hueso);
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--azul-oscuro);
+            border-top: 1px solid var(--verde-pino);
+            padding: 60px 20px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--verde-pino);
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .footer-text {
+            font-size: 1.2rem;
+            color: var(--blanco-hueso);
+            opacity: 0.7;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid var(--verde-pino);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-pino);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--verde-pino);
+            color: var(--azul-oscuro);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(45,90,63,0.3);
+            padding-top: 20px;
+            font-size: 1rem;
+            color: var(--verde-pino);
+            opacity: 0.6;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--azul-oscuro);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--verde-pino), var(--azul-medio));
+            border-radius: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .about-content,
+            .location-content { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .mini-ad { display: none; }
+            .section-title { font-size: 3rem; }
+        }
+
+        /* Animación de entrada */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efecto de brillo verde */
+        .green-shimmer {
+            background: linear-gradient(90deg, var(--verde-pino) 0%, var(--blanco-hueso) 50%, var(--verde-pino) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Caída de elementos decorativos -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <!-- Mini anuncios flotantes -->
+    <div class="mini-ad mini-ad-1">Nuevos Michis llegaron Ven a conocerlos</div>
+    <div class="mini-ad mini-ad-2">Happy Hour 2x1 en capuchinos despues de las 6pm</div>
+    <div class="mini-ad mini-ad-3">Reserva tu mesa para el fin de semana</div>
+    <div class="mini-ad mini-ad-4">Postres artesanales hechos con amor</div>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Michibucks</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#especialidades">Especialidades</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#ubicacion">Ubicacion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Michibucks Coffee</h1>
+            <p class="subtitle">El Primer Cat Cafe de Huancayo</p>
+            <p class="tagline">Donde el aroma del cafe de especialidad se encuentra con el ronroneo de nuestros adorables michis. Una experiencia unica en el corazon de Junin.</p>
+            <a href="#ubicacion" class="cta-button">Visitanos Hoy</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="about" id="nosotros">
+        <div class="section-title fade-in">Nuestra Historia</div>
+        <p class="section-subtitle fade-in">Un rincon magico donde los amantes del cafe y los gatos se sienten en casa</p>
+        
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <h3>Bienvenidos a Michibucks</h3>
+                <p>Ubicados en la historica <strong>Prolongacion Puno 225</strong>, en el corazon de Huancayo, somos mucho mas que una cafeteria: somos el primer <em>Cat Cafe</em> de la ciudad, un santuario donde cada taza de cafe cuenta una historia y cada ronroneo calienta el alma.</p>
+                <p>Nuestro espacio fue creado con pasion peruana y amor infinito por los felinos. Aqui podras disfrutar de cafe de especialidad de la mas alta calidad mientras compartes momentos inolvidables con nuestros adorables michis residentes: <strong>Queenie, Maya, Marley, Zuka</strong> y toda la pandilla peluda.</p>
+                <p>Contamos tambien con nuestra segunda sede en <strong>Ancash 274</strong>, llevando la magia Michibucks a mas rincones de nuestra bella ciudad.</p>
+                <p style="color: var(--verde-pino); font-style: italic; margin-top: 20px; font-size: 1.3rem;">"Un cafe perfecto, un michi feliz, un corazon contento."</p>
+            </div>
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior acogedor de Michibucks Coffee con ambiente clasico">
+            </div>
+        </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section class="specialties" id="especialidades">
+        <div class="section-title fade-in">Nuestras Especialidades</div>
+        <p class="section-subtitle fade-in">Preparados con granos selectos y mucho carino</p>
+
+        <div class="specialties-grid">
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">☕</div>
+                <h3>Cafe de Especialidad</h3>
+                <p>Granos 100% arabigos peruanos, tostados artesanalmente y preparados por nuestros baristas expertos. Un sabor que honra nuestra tierra.</p>
+                <span class="price-tag">Desde S/ 8.00</span>
+            </div>
+
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🐱</div>
+                <h3>Experiencia Cat Cafe</h3>
+                <p>Disfruta tu bebida en compania de nuestros adorables felinos. Espacio disenado para la convivencia humana-gatuna en armonia perfecta.</p>
+                <span class="price-tag">Ingreso desde 12 anios</span>
+            </div>
+
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🍰</div>
+                <h3>Postres Artesanales</h3>
+                <p>Tortas, cheesecakes, brownies y mas. Elaborados diariamente con ingredientes frescos y recetas tradicionales peruanas.</p>
+                <span class="price-tag">Desde S/ 12.00</span>
+            </div>
+
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🧉</div>
+                <h3>Bebidas Frias & Calientes</h3>
+                <p>Frapes, smoothies, chocolates calientes, tes aromaticos y nuestra famosa variedad de capuchinos con arte latte.</p>
+                <span class="price-tag">Desde S/ 10.00</span>
+            </div>
+
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🥪</div>
+                <h3>Sandwiches & Snacks</h3>
+                <p>Preparaciones saladas perfectas para acompanar tu cafe. Ingredientes locales y presentacion gourmet.</p>
+                <span class="price-tag">Desde S/ 15.00</span>
+            </div>
+
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🎉</div>
+                <h3>Eventos Especiales</h3>
+                <p>Cumpleanios, reuniones, talleres de latte art y sesiones de fotografia con los michis. Haz tu reserva!</p>
+                <span class="price-tag">Consultar disponibilidad</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria -->
+    <section class="gallery" id="galeria">
+        <div class="section-title fade-in">Galeria de Momentos</div>
+        <p class="section-subtitle fade-in">Instantes capturados entre aroma, sabor y ronroneos</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Taza de cafe latte art">
+                <div class="gallery-overlay">
+                    <p>Latte Art de Autor</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gato en cafeteria">
+                <div class="gallery-overlay">
+                    <p>Nuestros Michis Residentes</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Interior de cafeteria clasica">
+                <div class="gallery-overlay">
+                    <p>Ambiente Clasico & Acogedor</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Postres y cafe">
+                <div class="gallery-overlay">
+                    <p>Delicias de la Casa</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Granos de cafe tostados">
+                <div class="gallery-overlay">
+                    <p>Granos Selectos Peruanos</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cafe en taza elegante">
+                <div class="gallery-overlay">
+                    <p>Tradicion en cada Sorbo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opiniones -->
+    <section class="reviews" id="opiniones">
+        <div class="section-title fade-in">Lo que dicen nuestros visitantes</div>
+        <p class="section-subtitle fade-in">Experiencias reales de quienes ya nos visitaron</p>
+
+        <div class="reviews-container">
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">MR</div>
+                    <div class="review-meta">
+                        <h4>Maria Rodriguez</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">"Un lugar magico en Huancayo. El cafe es exquisito y los gatos son adorables. Me encanto la decoracion clasica y el ambiente tan acogedor. Definitivamente volvere con mis amigas. La experiencia Cat Cafe es unica!"</p>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">JL</div>
+                    <div class="review-meta">
+                        <h4>Juan Lopez</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">"No sabia que existia un cat cafe en Huancayo hasta que encontre Michibucks. Quede fascinado con la calidad del cafe y la atencion. Los postres son deliciosos y los michis te roban el corazon. Altamente recomendado."</p>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">CF</div>
+                    <div class="review-meta">
+                        <h4>Carmen Flores</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">"El mejor lugar para desconectar en Huancayo. El ambiente es elegante y tranquilo, perfecto para leer un libro con un buen cafe. Queenie es mi michi favorita. Un 10 para Michibucks!"</p>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">DG</div>
+                    <div class="review-meta">
+                        <h4>Diego Gutierrez</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">"Fui con mi pareja por recomendacion de un amigo y supero todas las expectativas. El capuchino es de otro nivel y la atencion es muy calida. El concepto de cat cafe esta muy bien ejecutado. Un must en Huancayo."</p>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">AP</div>
+                    <div class="review-meta">
+                        <h4>Ana Paredes</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">"Llevo a mis hijos cada fin de semana y les encanta. El ambiente es seguro, limpio y muy bonito. Los precios son justos y la calidad insuperable. Michibucks se ha convertido en nuestro lugar favorito de la ciudad."</p>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">RM</div>
+                    <div class="review-meta">
+                        <h4>Roberto Mendoza</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">"Como amante del cafe de especialidad, puedo decir que Michibucks esta a la altura de las mejores cafeterias de Lima. El ambiente clasico, el servicio impecable y la compania felina hacen de este lugar algo extraordinario."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicacion -->
+    <section class="location" id="ubicacion">
+        <div class="section-title fade-in">Encuentranos</div>
+        <p class="section-subtitle fade-in">Te esperamos con los brazos (y las patas) abiertas</p>
+
+        <div class="location-content">
+            <div class="location-info fade-in">
+                <h3>📍 Nuestras Sedes</h3>
+                
+                <div class="location-detail">
+                    <span class="icon">🏠</span>
+                    <div>
+                        <strong>Sede Principal</strong>
+                        Prolongacion Puno 225, Huancayo 12000, Junin, Peru
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="icon">🏪</span>
+                    <div>
+                        <strong>Sede Ancash</strong>
+                        Ancash 274, Huancayo, Junin, Peru
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="icon">🕐</span>
+                    <div>
+                        <strong>Horario de Atencion</strong>
+                        Todos los dias de 2:30 PM a 10:00 PM
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="icon">📱</span>
+                    <div>
+                        <strong>Redes Sociales</strong>
+                        Siguenos en TikTok como @michibuckscoffee para ver a nuestros michis en accion
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="icon">👨‍👩‍👧</span>
+                    <div>
+                        <strong>Edad de Ingreso</strong>
+                        Desde los 12 anios en adelante. Menores deben venir acompanados.
+                    </div>
+                </div>
+
+                <div class="hours-badge">
+                    ⏰ Abierto Ahora: 2:30 PM - 10:00 PM
+                </div>
+            </div>
+
+            <div class="map-container fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.8!2d-75.2053!3d-12.0686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDA0JzA3LjAiUyA3NcKwMTInMTkuMSJX!5e0!3m2!1ses!2spe!4v1" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Michibucks Coffee</div>
+            <p class="footer-text">El Primer Cat Cafe de Huancayo · Donde cada taza cuenta una historia y cada ronroneo es una melodia</p>
+            
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@michibuckscoffee" target="_blank" title="TikTok">TT</a>
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="WhatsApp">WA</a>
+            </div>
+
+            <p class="copyright">
+                 Michibucks Coffee · Prolongacion Puno 225 & Ancash 274, Huancayo, Peru · Todos los derechos reservados<br>
+                <span style="font-family: 'Great Vibes', cursive; font-size: 1.3rem; color: var(--verde-pino);">Hecho con ☕ y 🐱 en el corazon de Junin</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Generar elementos decorativos cayendo
+        function createRainItems() {
+            const container = document.getElementById('rainContainer');
+            const itemCount = 35;
+            const types = ['heart', 'donut', 'coffee-cup', 'paw', 'star'];
+            
+            for (let i = 0; i < itemCount; i++) {
+                const type = types[Math.floor(Math.random() * types.length)];
+                const item = document.createElement('div');
+                item.className = `rain-item ${type}`;
+                
+                // Posición horizontal aleatoria
+                item.style.left = Math.random() * 100 + '%';
+                
+                // Duración y delay aleatorios para movimiento natural
+                const duration = Math.random() * 6 + 6; // 6-12 segundos
+                const delay = Math.random() * 15; // 0-15 segundos de delay
+                item.style.animationDuration = duration + 's';
+                item.style.animationDelay = delay + 's';
+                
+                // Opacidad variable
+                item.style.opacity = Math.random() * 0.3 + 0.2;
+                
+                // Tamaño variable
+                const scale = Math.random() * 0.4 + 0.7;
+                item.style.transform = `scale(${scale})`;
+                
+                // Para corazones, usar emoji
+                if (type === 'heart') {
+                    item.innerHTML = '❤';
+                } else if (type === 'star') {
+                    item.innerHTML = '✦';
+                }
+                
+                container.appendChild(item);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer para animaciones
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mini anuncios click
+        document.querySelectorAll('.mini-ad').forEach(ad => {
+            ad.addEventListener('click', () => {
+                ad.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    ad.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Inicializar
+        createRainItems();
+
+        // Efecto parallax suave en hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
